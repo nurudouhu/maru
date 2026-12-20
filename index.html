@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>knot - ゆるいつながりの居場所</title>
+  <title>kn°t</title>
   <link rel="icon" type="image/png" href="favicon.png">
 
   <style>
@@ -270,8 +270,7 @@
       max-width: 500px;
       margin: 0 auto;
       flex: 1;
-      padding: 16px;
-      padding-bottom: 74px;
+      padding: 12px 16px 70px;
     }
 
     .tab-content {
@@ -753,7 +752,7 @@
       display: none;
     }
 
-#circleChatView.active-chat {
+    #circleChatView.active-chat {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -761,17 +760,15 @@
       min-height: 360px;
     }
 
-    .chat-box {
-      flex: 1;
-      min-height: 0;
+    .chat-room-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 12px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 14px;
+      padding: 8px 12px;
+      flex-shrink: 0;
     }
 
     .btn-back {
@@ -786,7 +783,8 @@
     }
 
     .chat-box {
-      height: 410px;
+      flex: 1;
+      min-height: 0;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 16px;
@@ -875,6 +873,7 @@
       padding: 6px 12px;
       font-size: 11px;
       color: var(--text-main);
+      flex-shrink: 0;
     }
 
     .reply-banner.active {
@@ -901,6 +900,7 @@
     .chat-input-area {
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .chat-input-area input {
@@ -1160,6 +1160,7 @@
     .nav-profile.active { color: #059669; }
 
     .notif-dot {
+      display: none;
       position: absolute;
       top: 1px;
       right: 28%;
@@ -1200,12 +1201,12 @@
     <div class="typing-stage">
       <span id="typedLogoText"></span><span class="typing-caret" id="typingCaret"></span>
     </div>
-    <div class="splash-prompt" id="splashPrompt">TAP TO OPEN knot</div>
+    <div class="splash-prompt" id="splashPrompt">TAP TO OPEN kn°t</div>
   </div>
 
   <div id="authScreen">
     <div class="auth-box">
-      <div class="ob-logo">knot</div>
+      <div class="ob-logo">kn°t</div>
       <div class="ob-sub">ゆるいつながりの居場所</div>
 
       <div class="sub-tabs" id="authModeTabs">
@@ -1266,7 +1267,7 @@
         <div class="ob-circle-pick-grid" id="obCircleGrid"></div>
 
         <button type="button" class="btn-primary" style="width:100%; padding:12px; font-size:14px; border-radius:16px;" onclick="completeRegistration()">
-          登録して knot をはじめる
+          登録して kn°t をはじめる
         </button>
       </div>
 
@@ -1296,7 +1297,7 @@
 
   <header>
     <div class="header-brand">
-      <div class="logo">knot</div>
+      <div class="logo">kn°t</div>
       <div class="tagline">ゆるいつながりの居場所</div>
     </div>
     <div class="header-user-pill" id="headerUserPill">ゲスト</div>
@@ -1494,7 +1495,7 @@
       users: [],
       posts: [],
       circles: [
-        { id: 'c1', name: '初心者案内板', desc: 'まずはここ。knotの使い方や挨拶のための場所', isOfficial: true, messages: [] },
+        { id: 'c1', name: '初心者案内板', desc: 'まずはここ。kn°tの使い方や挨拶のための場所', isOfficial: true, messages: [] },
         { id: 'c2', name: '深夜テンション秘密基地', desc: '夜更かしさんたちの自由でゆるい語り場', isOfficial: true, messages: [] },
         { id: 'c3', name: '暇組', desc: '特に用事はないけど誰かと話したい人の集まり', isOfficial: true, messages: [] },
         { id: 'c4', name: '寂しい人間の会', desc: 'ちょっと誰かの気配を感じたいときの居場所', isOfficial: true, messages: [] },
@@ -1567,7 +1568,7 @@
       caretEl.classList.add('typing-active');
       textEl.textContent = '';
 
-      const targetWord = 'knot!';
+      const targetWord = 'kn°t!';
       let idx = 0;
 
       function typeNextChar() {
@@ -1729,7 +1730,7 @@
         name: nameVal,
         avatarType: state.tempAvatarType,
         avatarValue: state.tempAvatarValue,
-        bio: bioVal || 'knotはじめました。ゆるくお話ししましょう。',
+        bio: bioVal || 'kn°tはじめました。ゆるくお話ししましょう。',
         followingUsers: [],
         blockedUsers: [],
         joinedCircleIds: joinedCircleIds
@@ -1810,6 +1811,26 @@
       location.reload();
     }
 
+    function updateNotifDot() {
+      const dot = document.getElementById('notifDot');
+      if (!dot) return;
+      const hasUnread = Array.isArray(state.notifications) && state.notifications.some(n => !n.read);
+      dot.style.display = hasUnread ? 'block' : 'none';
+    }
+
+    function markAllNotificationsRead() {
+      if (!Array.isArray(state.notifications)) return;
+      let changed = false;
+      state.notifications.forEach(n => {
+        if (!n.read) {
+          n.read = true;
+          changed = true;
+        }
+      });
+      if (changed) saveState();
+      updateNotifDot();
+    }
+
     syncProfileUI();
     updateCharCounter();
     renderPosts();
@@ -1817,6 +1838,7 @@
     renderNotifications();
     renderProfilePosts();
     updateFollowingCount();
+    updateNotifDot();
 
     function syncProfileUI() {
       const acc = getCurrentAccount();
@@ -1893,7 +1915,7 @@
       if (tabId === 'search') { renderPopularTags(); renderSearch(); }
       if (tabId === 'circles') { closeCircleChat(); renderCircles(); }
       if (tabId === 'notifications') {
-        document.getElementById('notifDot').style.display = 'none';
+        markAllNotificationsRead();
         renderNotifications();
       }
       if (tabId === 'profile') renderProfilePosts();
@@ -2633,6 +2655,7 @@
       if (activeCircleId) {
         renderCircleMessages();
       }
+      updateNotifDot();
     }
 
     function escapeHTML(str) {
