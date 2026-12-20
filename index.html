@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>kn°t</title>
+  <title>maru</title>
   <link rel="icon" type="image/png" href="favicon.png">
 
   <style>
@@ -1201,12 +1201,12 @@
     <div class="typing-stage">
       <span id="typedLogoText"></span><span class="typing-caret" id="typingCaret"></span>
     </div>
-    <div class="splash-prompt" id="splashPrompt">TAP TO OPEN kn°t</div>
+    <div class="splash-prompt" id="splashPrompt">TAP TO OPEN maru</div>
   </div>
 
   <div id="authScreen">
     <div class="auth-box">
-      <div class="ob-logo">kn°t</div>
+      <div class="ob-logo">maru</div>
       <div class="ob-sub">ゆるいつながりの居場所</div>
 
       <div class="sub-tabs" id="authModeTabs">
@@ -1267,7 +1267,7 @@
         <div class="ob-circle-pick-grid" id="obCircleGrid"></div>
 
         <button type="button" class="btn-primary" style="width:100%; padding:12px; font-size:14px; border-radius:16px;" onclick="completeRegistration()">
-          登録して kn°t をはじめる
+          登録して maru をはじめる
         </button>
       </div>
 
@@ -1297,7 +1297,7 @@
 
   <header>
     <div class="header-brand">
-      <div class="logo">kn°t</div>
+      <div class="logo">maru</div>
       <div class="tagline">ゆるいつながりの居場所</div>
     </div>
     <div class="header-user-pill" id="headerUserPill">ゲスト</div>
@@ -1484,7 +1484,7 @@
 
   <script>
     const MAX_POST_LENGTH = 140;
-    const STORAGE_KEY = 'knot_app_state_v5';
+    const STORAGE_KEY = 'maru_app_state_v1';
 
     const defaultState = {
       hasVisitedBefore: false,
@@ -1495,7 +1495,7 @@
       users: [],
       posts: [],
       circles: [
-        { id: 'c1', name: '初心者案内板', desc: 'まずはここ。kn°tの使い方や挨拶のための場所', isOfficial: true, messages: [] },
+        { id: 'c1', name: '初心者案内板', desc: 'まずはここ。maruの使い方や挨拶のための場所', isOfficial: true, messages: [] },
         { id: 'c2', name: '深夜テンション秘密基地', desc: '夜更かしさんたちの自由でゆるい語り場', isOfficial: true, messages: [] },
         { id: 'c3', name: '暇組', desc: '特に用事はないけど誰かと話したい人の集まり', isOfficial: true, messages: [] },
         { id: 'c4', name: '寂しい人間の会', desc: 'ちょっと誰かの気配を感じたいときの居場所', isOfficial: true, messages: [] },
@@ -1568,7 +1568,7 @@
       caretEl.classList.add('typing-active');
       textEl.textContent = '';
 
-      const targetWord = 'kn°t!';
+      const targetWord = 'maru!';
       let idx = 0;
 
       function typeNextChar() {
@@ -1730,7 +1730,7 @@
         name: nameVal,
         avatarType: state.tempAvatarType,
         avatarValue: state.tempAvatarValue,
-        bio: bioVal || 'kn°tはじめました。ゆるくお話ししましょう。',
+        bio: bioVal || 'maruはじめました。ゆるくお話ししましょう。',
         followingUsers: [],
         blockedUsers: [],
         joinedCircleIds: joinedCircleIds
